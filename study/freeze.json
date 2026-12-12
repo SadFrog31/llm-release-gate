@@ -1,0 +1,32 @@
+{
+  "seeds": [
+    17,
+    43
+  ],
+  "roles": [
+    "baseline",
+    "candidate"
+  ],
+  "max_new_failures": 0,
+  "attempts": 1,
+  "model": "qwen3.5:9b",
+  "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+  "options": {
+    "temperature": 0.2,
+    "num_predict": 192,
+    "num_ctx": 4096
+  },
+  "sha256": {
+    "data/policy.json": "1ef1272b8c29c3aff366ce1a9134e949c2785ceee0e364ac4b76c2b4c8c42cfb",
+    "study/heldout.json": "29227f05de8b656574800e605c9ca5bab361ace5782d009296689f7ac5fe4f86",
+    "uv.lock": "087ec7f4be444766e3499c822daac75fd2803d5815abffb4cfffa0ca65fb2bf8",
+    "docs/protocol.md": "504e0b8cc77971dfe627182766fe25230c338801d6899f543db4cf7062da2225",
+    "gate/contracts.py": "2c24a9d8e6852b5e960f302c7755dd8e6bbfefcc87ef4c22683074d45ab6ea52",
+    "gate/io.py": "dccf2fe2799027def063011c362a5958550ae50729969aa41000a427cf4dcf72",
+    "gate/ollama.py": "bf39034e88a1021340cbaba294aeb3e59fc80f73522d4be8f4b758f1b0b11859",
+    "gate/evaluation.py": "1e79ba545e36d5b8bd7550a11e225c992823e0362ba5119ba3373d5c0a04f720",
+    "gate/release.py": "ee342ba838f7619a44eb3d13ba989e0584c64b11896ee4c94e21ca368091eafa",
+    "gate/series.py": "d7f0c6c5f3e8e045776b1f405ad31b55231f001d278e9bdbf45034111c27d378",
+    "gate/protocol.py": "19d8c7e9c162c1373d3c5da01f7209910f5e74ce855c29d7b575dc1b083c92d9"
+  }
+}

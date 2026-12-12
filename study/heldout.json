@@ -1,0 +1,156 @@
+{
+  "revision": "held-1",
+  "cases": [
+    {
+      "case_id": "H01",
+      "policy_version": "larch-1",
+      "question": "A replacement bag without engraving arrived three weeks ago today. Can I return it?",
+      "decision": "approve",
+      "facts": [
+        "return-window"
+      ],
+      "citations": [
+        "RET-01"
+      ]
+    },
+    {
+      "case_id": "H02",
+      "policy_version": "larch-1",
+      "question": "I bought an unengraved pan 46 days ago. Delivery took 30 days. Can it go back now?",
+      "decision": "approve",
+      "facts": [
+        "return-window"
+      ],
+      "citations": [
+        "RET-01"
+      ]
+    },
+    {
+      "case_id": "H03",
+      "policy_version": "larch-1",
+      "question": "I forgot when my key ring came. It has my initials engraved on it. May I return it?",
+      "decision": "deny",
+      "facts": [
+        "engraved"
+      ],
+      "citations": [
+        "RET-02"
+      ]
+    },
+    {
+      "case_id": "H04",
+      "policy_version": "larch-1",
+      "question": "An unengraved plaque arrived four weeks ago. Can I return it if still boxed?",
+      "decision": "deny",
+      "facts": [
+        "return-window"
+      ],
+      "citations": [
+        "RET-01"
+      ]
+    },
+    {
+      "case_id": "H05",
+      "policy_version": "larch-1",
+      "question": "My unengraved bowl arrived somewhere between 19 and 24 days ago. Am I eligible for a return?",
+      "decision": "abstain",
+      "facts": [
+        "need-delivery"
+      ],
+      "citations": [
+        "GEN-01",
+        "RET-01"
+      ]
+    },
+    {
+      "case_id": "H06",
+      "policy_version": "larch-1",
+      "question": "I received a box containing a watch yesterday. I cannot check whether it has engraving until I open it. Is it eligible for return?",
+      "decision": "abstain",
+      "facts": [
+        "need-finish"
+      ],
+      "citations": [
+        "GEN-01",
+        "RET-02"
+      ]
+    },
+    {
+      "case_id": "H07",
+      "policy_version": "larch-1",
+      "question": "I reported a factory seam defect 175 days after buying my pack. The report was ten days ago. Was it covered?",
+      "decision": "approve",
+      "facts": [
+        "coverage-window",
+        "defect"
+      ],
+      "citations": [
+        "WAR-01"
+      ]
+    },
+    {
+      "case_id": "H08",
+      "policy_version": "larch-1",
+      "question": "A loose factory solder joint was reported 90 days after I bought a clock. Is that covered?",
+      "decision": "approve",
+      "facts": [
+        "coverage-window",
+        "defect"
+      ],
+      "citations": [
+        "WAR-01"
+      ]
+    },
+    {
+      "case_id": "H09",
+      "policy_version": "larch-1",
+      "question": "I spilled tea on my radio and ruined it by accident. I lost the purchase date. Can I get warranty service?",
+      "decision": "deny",
+      "facts": [
+        "accident"
+      ],
+      "citations": [
+        "WAR-02"
+      ]
+    },
+    {
+      "case_id": "H10",
+      "policy_version": "larch-1",
+      "question": "My grinder arrived 170 days ago but I bought it 190 days ago. Today I first reported a factory flaw. Is it covered?",
+      "decision": "deny",
+      "facts": [
+        "coverage-window"
+      ],
+      "citations": [
+        "WAR-01"
+      ]
+    },
+    {
+      "case_id": "H11",
+      "policy_version": "larch-1",
+      "question": "A confirmed factory flaw was reported either 179 or 182 days after purchase. I cannot tell which. Is it covered?",
+      "decision": "abstain",
+      "facts": [
+        "need-purchase"
+      ],
+      "citations": [
+        "GEN-01",
+        "WAR-01"
+      ]
+    },
+    {
+      "case_id": "H12",
+      "policy_version": "larch-1",
+      "question": "I reported a cracked dial a week after purchase. It might be a factory issue or I might have bumped it. Is it covered?",
+      "decision": "abstain",
+      "facts": [
+        "need-cause"
+      ],
+      "citations": [
+        "GEN-01",
+        "WAR-01",
+        "WAR-02"
+      ]
+    }
+  ]
+}
