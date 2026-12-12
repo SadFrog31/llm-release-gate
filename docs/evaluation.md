@@ -33,3 +33,7 @@ Compare failed checks by case ID, check name, and affected ID where applicable. 
 The report identifies the policy and fixture versions, verdict, reason, and counts by change type. Include expected and observed values for both roles by case and check in stable ID order. For ERROR, identify the affected input and problem. Never present partial results as a complete comparison.
 
 For example, if both responses approve a return but only the baseline cites required clause `RET-04`, the missing citation blocks release. If the candidate record itself is missing, return ERROR.
+
+## Repeats
+
+Compare baseline and candidate at each scheduled seed independently. Require one complete comparison per distinct seed with a common policy and suite. Any ERROR takes precedence. Any blocked repeat blocks the series. The summary lists changed and persistent failures per seed. The JSON retains all passing checks as well.
