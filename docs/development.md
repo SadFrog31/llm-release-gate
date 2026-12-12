@@ -11,3 +11,7 @@ Run `.venv/bin/python -m gate` to emit JSON. Override local files with `--policy
 From the repository root run `.venv/bin/python -m gate.protocol` to verify frozen inputs. Run `.venv/bin/python -m gate.study --summary` for failures by seed, or omit `--summary` for full JSON. Both read the sealed local capture without contacting Ollama. Exit codes match the fixture CLI.
 
 The original one-time command was `.venv/bin/python -m gate.study --capture --windows --summary`. Capture refuses to overwrite results. Preserve the seal and use a separate preregistration and new cases for future evaluations.
+
+## Clean reproduction
+
+After provisioning, run `unshare -Urn .venv/bin/python scripts/reproduce.py` on Linux with user namespaces enabled. The script clones committed HEAD into a temporary directory under .venv, creates an independent environment from the local uv cache, runs verification, and checks both CLI exit codes and exact JSON bytes against committed reports. It checks Git cleanliness before removing its temporary clone. Without user namespaces, omit `unshare -Urn` to run with uv offline only.

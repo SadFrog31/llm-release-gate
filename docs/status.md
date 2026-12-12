@@ -1,5 +1,5 @@
 # Status
 
-M0–M5 implemented. The 12-case hand-authored example intentionally blocks. The separate [held-1 experiment](protocol.md) ran once on local Qwen 3.5 9B after freeze f05f52e. All 48 samples validated. Both repeats blocked with 11 new failed checks across three cases. Keep the candidate blocked.
+M0–M6 implemented. [Acceptance criteria](project.md) include clean-checkout reproduction and green CI. Run the [reproduction check](development.md) on any new revision.
 
-Next is M6 documentation and clean-checkout reproduction. Do not tune against held-1.
+The hand-authored development replay deliberately blocks. The separate [local experiment](results.md) captured 48 valid responses after freeze f05f52e. Both seeds blocked with 11 new failed checks across three cases. Keep the candidate blocked. Preserve the frozen evidence and use fresh held-out cases for future evaluations.
