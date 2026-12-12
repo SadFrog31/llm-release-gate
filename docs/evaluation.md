@@ -1,0 +1,35 @@
+# Proposed evaluation rules
+
+## Replay contracts
+
+- A policy version identifies a fixed set of clause IDs and fact IDs.
+- Each case has a unique ID, policy version, question, expected decision, required fact IDs, and required citation IDs. Decisions are `approve`, `deny`, or `abstain`.
+- Each response has a case ID, decision, fact IDs, and citation IDs. The decision encodes abstention. Empty lists are valid. A fixture set records its role and policy version.
+- Require exactly one response per case per role. Reject empty suites, mismatched versions, duplicate IDs within a list, invalid types, unknown fields, invalid decisions, and unresolved references in expectations. A well-formed invented citation in a response is a scoring failure.
+
+## Deterministic checks
+
+Compare exact IDs as unordered sets. Score both roles independently.
+
+| Check | Passing condition |
+| --- | --- |
+| Decision | For answerable cases, the decision matches the expected approval or denial. Skip this check when abstention is expected. |
+| Required facts | Each required fact ID is present. Score each ID separately. |
+| Citations | Each required clause ID is present. Also flag each cited ID absent from the policy. |
+| Abstention | The response abstains exactly when the case requires it. |
+
+An abstention can still require facts or citations about missing evidence. These checks do not verify prose, extra facts, or the relevance of additional known citations.
+
+## Release policy
+
+Compare failed checks by case ID, check name, and affected ID where applicable. A new failure is a regression. Report resolved and unchanged failures separately. Improvements cannot cancel regressions.
+
+| Priority | Outcome | Proposed exit code | Reason |
+| --- | --- | --- | --- |
+| 1 | ERROR | 2 | Input, validation, or execution failure prevents a complete comparison. |
+| 2 | BLOCK | 1 | At least one new failure. |
+| 3 | PASS | 0 | Complete comparison with no new failures. |
+
+The report should identify the policy and fixture versions, verdict, reason, and counts by change type. Include expected and observed values for both roles by case and check in stable ID order. For ERROR, identify the affected input and problem. Never present partial results as a complete comparison.
+
+For example, if both responses approve a return but only the baseline cites required clause `RET-04`, the missing citation blocks release. If the candidate record itself is missing, return ERROR.
