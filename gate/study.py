@@ -10,12 +10,25 @@ from pydantic import ValidationError
 from .evaluation import score
 from .io import unique_object
 from .ollama import Sample, generate
-from .protocol import ROLES, SEEDS, verify
+from .protocol import ROLES, SEEDS
+from .protocol import verify as verify_inputs
 from .release import EXIT_CODES, Error, compare
 from .series import Series, aggregate
 
 RAW = Path("study/samples.jsonl")
 CHECKSUM = Path("study/samples.sha256")
+FREEZE = Path("study/freeze.json")
+REPORT = Path("study/report.json")
+# Independent anchors from the pre-registration (f05f52e) and capture (b4c24ed).
+FREEZE_SHA256 = "b119fd3514985b57e8f1c7031eeb5da30662a1de52b4859610bade15f324551f"
+CAPTURE_SHA256 = "618b0eba9098f6e4bc741d02fb9c1fd1f84f37bb5e8161239c42dce3ccec5b75"
+REPORT_SHA256 = "530ed767dbbfd7a406cca9058ab54234a7a9c90b373b4124e187edd328048795"
+
+
+def verify():
+    if hashlib.sha256(FREEZE.read_bytes()).hexdigest() != FREEZE_SHA256:
+        raise ValueError("Frozen manifest differs from f05f52e")
+    return verify_inputs()
 
 
 def schedule(suite):
@@ -27,7 +40,7 @@ def schedule(suite):
 
 def capture(windows: bool):
     policy, suite = verify()
-    if CHECKSUM.exists():
+    if CAPTURE_SHA256 or CHECKSUM.exists():
         raise ValueError("Capture already sealed")
     with RAW.open("x", encoding="utf-8") as out:
         for seed, case, role in schedule(suite):
@@ -53,12 +66,28 @@ def capture(windows: bool):
 def evaluate() -> Series | Error:
     policy, suite = verify()
     raw = RAW.read_bytes()
-    if hashlib.sha256(raw).hexdigest() != CHECKSUM.read_text().strip():
+    if (
+        hashlib.sha256(raw).hexdigest() != CAPTURE_SHA256
+        or CHECKSUM.read_bytes() != (CAPTURE_SHA256 + "\n").encode()
+    ):
         raise ValueError("Capture checksum mismatch")
+    result = _score_capture(policy, suite, raw)
+    if isinstance(result, Error):
+        return result
+    # Compare only after scoring. Never use stored verdicts to decide a release.
+    saved = REPORT.read_bytes()
+    if hashlib.sha256(saved).hexdigest() != REPORT_SHA256:
+        raise ValueError("Stored report differs from b4c24ed")
+    if (result.model_dump_json(indent=2) + "\n").encode() != saved:
+        raise ValueError("Replay evidence or verdict differs from the sealed report")
+    return result
+
+
+def _score_capture(policy, suite, raw: bytes) -> Series | Error:
     rows = raw.decode().splitlines()
     slots = list(schedule(suite))
     if len(rows) != len(slots):
-        raise ValueError("Missing or extra samples")
+        return Error(reason="Missing or extra samples")
     answers = {(seed, role): [] for seed in SEEDS for role in ROLES}
     errors = []
     for line, (seed, case, role) in zip(rows, slots, strict=True):
@@ -108,7 +137,9 @@ def run(capture_live=False, windows=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--capture", action="store_true", help="Run the one-time local experiment"
+        "--capture",
+        action="store_true",
+        help="Held-1 is sealed. Repeat capture returns ERROR.",
     )
     parser.add_argument("--windows", action="store_true")
     parser.add_argument("--summary", action="store_true")

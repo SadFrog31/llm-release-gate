@@ -8,9 +8,11 @@ Run `.venv/bin/python -m gate` to emit JSON. Override local files with `--policy
 
 ## Held-1 replay
 
-From the repository root run `.venv/bin/python -m gate.protocol` to verify frozen inputs. Run `.venv/bin/python -m gate.study --summary` for failures by seed, or omit `--summary` for full JSON. Both read the sealed local capture without contacting Ollama. Exit codes match the fixture CLI.
+From the repository root run `.venv/bin/python -m gate.study --summary` for failures by seed, or omit `--summary` for full JSON. Both read the sealed local capture without contacting Ollama. Exit codes match the fixture CLI.
 
-The original one-time command was `.venv/bin/python -m gate.study --capture --windows --summary`. Capture refuses to overwrite results. Preserve the seal and use a separate preregistration and new cases for future evaluations.
+The study command verifies the exact manifest from `f05f52e`, checks its file hashes and verifies the samples and checksum against the capture from `b4c24ed`. After scoring, it compares the full result with the original report. Any mismatch returns ERROR. This assumes a trusted checkout of the verification code. The frozen `gate.protocol` helper alone checks local manifest consistency only. The internal repeat aggregator assumes trusted, internally generated reports.
+
+The original one-time command was `.venv/bin/python -m gate.study --capture --windows --summary`. Held-1 is closed. Capture now returns ERROR even if local artifacts are missing. Preserve the seal and use a separate preregistration and new cases for future evaluations.
 
 ## Clean reproduction
 

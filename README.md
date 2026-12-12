@@ -15,7 +15,7 @@ Use Python 3.12 and uv from the repository root. Provision once with `uv sync --
 | `.venv/bin/python -m gate.study --summary` | Saved local model answers, measured BLOCK |
 | `.venv/bin/python -m gate.study` | Full JSON evidence for both seeds |
 
-Neither replay calls a model. PASS (0) means no new failed check. BLOCK (1) means at least one regression. ERROR (2) means the comparison could not be completed reliably. Existing failures can remain on PASS.
+Neither replay calls a model. Study replay verifies the frozen inputs, saved answers and full report against the original revisions. PASS (0) means no new failed check. BLOCK (1) means at least one regression. ERROR (2) means the comparison could not be completed reliably. Existing failures can remain on PASS.
 
 ## Guide
 
