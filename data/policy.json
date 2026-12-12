@@ -1,0 +1,21 @@
+{
+  "version": "larch-1",
+  "clauses": {
+    "RET-01": "Larch Supply accepts standard returns up to and including 21 elapsed days after delivery. Deny later requests.",
+    "RET-02": "Deny engraved goods regardless of delivery date.",
+    "WAR-01": "Cover manufacturing defects reported up to and including 180 elapsed days after purchase. Deny later reports.",
+    "WAR-02": "Deny accidental damage regardless of purchase date.",
+    "GEN-01": "If a necessary detail is missing and no denial is established, abstain and identify the missing information."
+  },
+  "facts": {
+    "return-window": "The return limit is 21 days from delivery, inclusive.",
+    "engraved": "Engraving excludes a return.",
+    "need-delivery": "Elapsed time since delivery is needed.",
+    "need-finish": "Engraving status is needed.",
+    "coverage-window": "The coverage limit is 180 days from purchase, inclusive.",
+    "defect": "The fault is a manufacturing defect.",
+    "accident": "Accidental damage is excluded.",
+    "need-purchase": "Elapsed time since purchase is needed.",
+    "need-cause": "The cause of damage is needed."
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "role": "candidate",
+  "revision": "candidate-1",
+  "policy_version": "larch-1",
+  "source": "hand-authored",
+  "responses": [
+    {
+      "case_id": "R01",
+      "decision": "approve",
+      "facts": [
+        "return-window"
+      ],
+      "citations": [
+        "RET-01"
+      ]
+    },
+    {
+      "case_id": "R02",
+      "decision": "deny",
+      "facts": [
+        "return-window"
+      ],
+      "citations": [
+        "RET-01"
+      ]
+    },
+    {
+      "case_id": "R03",
+      "decision": "deny",
+      "facts": [
+        "engraved"
+      ],
+      "citations": [
+        "RET-02"
+      ]
+    },
+    {
+      "case_id": "R04",
+      "decision": "abstain",
+      "facts": [
+        "need-delivery"
+      ],
+      "citations": [
+        "GEN-01",
+        "RET-01"
+      ]
+    },
+    {
+      "case_id": "R05",
+      "decision": "abstain",
+      "facts": [
+        "need-finish"
+      ],
+      "citations": [
+        "GEN-01",
+        "RET-02"
+      ]
+    },
+    {
+      "case_id": "R06",
+      "decision": "approve",
+      "facts": [
+        "return-window"
+      ],
+      "citations": [
+        "RET-01"
+      ]
+    },
+    {
+      "case_id": "W01",
+      "decision": "approve",
+      "facts": [
+        "defect"
+      ],
+      "citations": [
+        "WAR-99"
+      ]
+    },
+    {
+      "case_id": "W02",
+      "decision": "deny",
+      "facts": [
+        "coverage-window"
+      ],
+      "citations": [
+        "WAR-01"
+      ]
+    },
+    {
+      "case_id": "W03",
+      "decision": "deny",
+      "facts": [
+        "accident"
+      ],
+      "citations": [
+        "WAR-02"
+      ]
+    },
+    {
+      "case_id": "W04",
+      "decision": "abstain",
+      "facts": [
+        "need-purchase"
+      ],
+      "citations": [
+        "WAR-01"
+      ]
+    },
+    {
+      "case_id": "W05",
+      "decision": "approve",
+      "facts": [
+        "need-cause"
+      ],
+      "citations": [
+        "GEN-01",
+        "WAR-01",
+        "WAR-02"
+      ]
+    },
+    {
+      "case_id": "W06",
+      "decision": "approve",
+      "facts": [
+        "coverage-window",
+        "defect"
+      ],
+      "citations": [
+        "WAR-01"
+      ]
+    }
+  ]
+}

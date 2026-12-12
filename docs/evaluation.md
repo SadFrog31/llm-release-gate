@@ -1,4 +1,4 @@
-# Proposed evaluation rules
+# evaluation rules
 
 ## Replay contracts
 
@@ -24,12 +24,12 @@ An abstention can still require facts or citations about missing evidence. These
 
 Compare failed checks by case ID, check name, and affected ID where applicable. A new failure is a regression. Report resolved and unchanged failures separately. Improvements cannot cancel regressions.
 
-| Priority | Outcome | Proposed exit code | Reason |
+| Priority | Outcome | Exit code | Reason |
 | --- | --- | --- | --- |
 | 1 | ERROR | 2 | Input, validation, or execution failure prevents a complete comparison. |
 | 2 | BLOCK | 1 | At least one new failure. |
 | 3 | PASS | 0 | Complete comparison with no new failures. |
 
-The report should identify the policy and fixture versions, verdict, reason, and counts by change type. Include expected and observed values for both roles by case and check in stable ID order. For ERROR, identify the affected input and problem. Never present partial results as a complete comparison.
+The report identifies the policy and fixture versions, verdict, reason, and counts by change type. Include expected and observed values for both roles by case and check in stable ID order. For ERROR, identify the affected input and problem. Never present partial results as a complete comparison.
 
 For example, if both responses approve a return but only the baseline cites required clause `RET-04`, the missing citation blocks release. If the candidate record itself is missing, return ERROR.

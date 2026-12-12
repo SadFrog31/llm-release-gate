@@ -1,0 +1,156 @@
+{
+  "revision": "dev-1",
+  "cases": [
+    {
+      "case_id": "R01",
+      "policy_version": "larch-1",
+      "question": "My plain, unengraved flask arrived 21 days ago. Can I return it today?",
+      "decision": "approve",
+      "facts": [
+        "return-window"
+      ],
+      "citations": [
+        "RET-01"
+      ]
+    },
+    {
+      "case_id": "R02",
+      "policy_version": "larch-1",
+      "question": "I received an unengraved compass 22 days ago. Can I send it back?",
+      "decision": "deny",
+      "facts": [
+        "return-window"
+      ],
+      "citations": [
+        "RET-01"
+      ]
+    },
+    {
+      "case_id": "R03",
+      "policy_version": "larch-1",
+      "question": "My engraved lunch tin arrived yesterday. Is it returnable?",
+      "decision": "deny",
+      "facts": [
+        "engraved"
+      ],
+      "citations": [
+        "RET-02"
+      ]
+    },
+    {
+      "case_id": "R04",
+      "policy_version": "larch-1",
+      "question": "I ordered a standard unengraved mug last month and lost track of delivery. Can I return it?",
+      "decision": "abstain",
+      "facts": [
+        "need-delivery"
+      ],
+      "citations": [
+        "GEN-01",
+        "RET-01"
+      ]
+    },
+    {
+      "case_id": "R05",
+      "policy_version": "larch-1",
+      "question": "My gift pen arrived four days ago. I cannot tell if it was engraved. Is a return allowed?",
+      "decision": "abstain",
+      "facts": [
+        "need-finish"
+      ],
+      "citations": [
+        "GEN-01",
+        "RET-02"
+      ]
+    },
+    {
+      "case_id": "R06",
+      "policy_version": "larch-1",
+      "question": "Shipping took a month but my unengraved lantern arrived today. May I return it?",
+      "decision": "approve",
+      "facts": [
+        "return-window"
+      ],
+      "citations": [
+        "RET-01"
+      ]
+    },
+    {
+      "case_id": "W01",
+      "policy_version": "larch-1",
+      "question": "A factory defect broke my stove latch. I am reporting it 180 days after purchase. Covered?",
+      "decision": "approve",
+      "facts": [
+        "coverage-window",
+        "defect"
+      ],
+      "citations": [
+        "WAR-01"
+      ]
+    },
+    {
+      "case_id": "W02",
+      "policy_version": "larch-1",
+      "question": "I bought a pump 181 days ago and first reported a manufacturing defect today. Is it covered?",
+      "decision": "deny",
+      "facts": [
+        "coverage-window"
+      ],
+      "citations": [
+        "WAR-01"
+      ]
+    },
+    {
+      "case_id": "W03",
+      "policy_version": "larch-1",
+      "question": "I dropped my new torch and cracked the lens. Will the warranty cover it?",
+      "decision": "deny",
+      "facts": [
+        "accident"
+      ],
+      "citations": [
+        "WAR-02"
+      ]
+    },
+    {
+      "case_id": "W04",
+      "policy_version": "larch-1",
+      "question": "The switch has a confirmed factory defect. I do not know when I bought it. Can I claim today?",
+      "decision": "abstain",
+      "facts": [
+        "need-purchase"
+      ],
+      "citations": [
+        "GEN-01",
+        "WAR-01"
+      ]
+    },
+    {
+      "case_id": "W05",
+      "policy_version": "larch-1",
+      "question": "My kettle broke ten days after purchase. The cause is unknown. Can I claim today?",
+      "decision": "abstain",
+      "facts": [
+        "need-cause"
+      ],
+      "citations": [
+        "GEN-01",
+        "WAR-01",
+        "WAR-02"
+      ]
+    },
+    {
+      "case_id": "W06",
+      "policy_version": "larch-1",
+      "question": "I bought a timer yesterday and reported a factory wiring defect today. Does coverage apply?",
+      "decision": "approve",
+      "facts": [
+        "coverage-window",
+        "defect"
+      ],
+      "citations": [
+        "WAR-01"
+      ]
+    }
+  ]
+}
