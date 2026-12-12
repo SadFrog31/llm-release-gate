@@ -13,7 +13,7 @@ A PASS can include existing failures. See the [evaluation rules](docs/evaluation
 ## Guide
 
 - [Project scope and architecture](docs/project.md)
-- [Status and M1 proposal](docs/status.md)
+- [Milestone status](docs/status.md)
 - [Development and offline CI](docs/development.md)
 - [Security and data handling](docs/security.md)
 - [Prompt and fixture provenance](docs/prompts.md)

@@ -1,5 +1,5 @@
 # Status
 
-M0 through M4 implemented. The 12-case synthetic fixture replay intentionally blocks with four regressions, one improvement and one persistent failure. Both live R01 smoke samples approved with extra fact IDs. These are development observations only.
+M0–M5 implemented. The 12-case hand-authored example intentionally blocks. The separate [held-1 experiment](protocol.md) ran once on local Qwen 3.5 9B after freeze f05f52e. All 48 samples validated. Both repeats blocked with 11 new failed checks across three cases. Keep the candidate blocked.
 
-The [protocol](protocol.md) is frozen before evaluation. Next is M5 capture and replay. [M0–M6](project.md) are authorized.
+Next is M6 documentation and clean-checkout reproduction. Do not tune against held-1.

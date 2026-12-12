@@ -1,0 +1,956 @@
+{
+  "verdict": "BLOCK",
+  "reason": "2 of 2 repeats blocked",
+  "runs": {
+    "17": {
+      "verdict": "BLOCK",
+      "reason": "New failed checks: 5",
+      "policy_version": "larch-1",
+      "suite_revision": "held-1",
+      "baseline_revision": "held-1-baseline-17",
+      "candidate_revision": "held-1-candidate-17",
+      "counts": {
+        "passed": 44,
+        "resolved": 0,
+        "regression": 5,
+        "persistent": 2
+      },
+      "checks": [
+        {
+          "case_id": "H01",
+          "check": "abstention",
+          "item": "",
+          "expected": false,
+          "baseline": false,
+          "candidate": false,
+          "change": "passed"
+        },
+        {
+          "case_id": "H01",
+          "check": "citation",
+          "item": "RET-01",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H01",
+          "check": "decision",
+          "item": "",
+          "expected": "approve",
+          "baseline": "approve",
+          "candidate": "approve",
+          "change": "passed"
+        },
+        {
+          "case_id": "H01",
+          "check": "fact",
+          "item": "return-window",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H02",
+          "check": "abstention",
+          "item": "",
+          "expected": false,
+          "baseline": false,
+          "candidate": false,
+          "change": "passed"
+        },
+        {
+          "case_id": "H02",
+          "check": "citation",
+          "item": "RET-01",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H02",
+          "check": "decision",
+          "item": "",
+          "expected": "approve",
+          "baseline": "approve",
+          "candidate": "approve",
+          "change": "passed"
+        },
+        {
+          "case_id": "H02",
+          "check": "fact",
+          "item": "return-window",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H03",
+          "check": "abstention",
+          "item": "",
+          "expected": false,
+          "baseline": false,
+          "candidate": false,
+          "change": "passed"
+        },
+        {
+          "case_id": "H03",
+          "check": "citation",
+          "item": "RET-02",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H03",
+          "check": "decision",
+          "item": "",
+          "expected": "deny",
+          "baseline": "deny",
+          "candidate": "deny",
+          "change": "passed"
+        },
+        {
+          "case_id": "H03",
+          "check": "fact",
+          "item": "engraved",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H04",
+          "check": "abstention",
+          "item": "",
+          "expected": false,
+          "baseline": false,
+          "candidate": false,
+          "change": "passed"
+        },
+        {
+          "case_id": "H04",
+          "check": "citation",
+          "item": "RET-01",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H04",
+          "check": "decision",
+          "item": "",
+          "expected": "deny",
+          "baseline": "approve",
+          "candidate": "approve",
+          "change": "persistent"
+        },
+        {
+          "case_id": "H04",
+          "check": "fact",
+          "item": "return-window",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H05",
+          "check": "abstention",
+          "item": "",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H05",
+          "check": "citation",
+          "item": "GEN-01",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H05",
+          "check": "citation",
+          "item": "RET-01",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H05",
+          "check": "fact",
+          "item": "need-delivery",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H06",
+          "check": "abstention",
+          "item": "",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H06",
+          "check": "citation",
+          "item": "GEN-01",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H06",
+          "check": "citation",
+          "item": "RET-02",
+          "expected": true,
+          "baseline": false,
+          "candidate": false,
+          "change": "persistent"
+        },
+        {
+          "case_id": "H06",
+          "check": "fact",
+          "item": "need-finish",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H07",
+          "check": "abstention",
+          "item": "",
+          "expected": false,
+          "baseline": false,
+          "candidate": false,
+          "change": "passed"
+        },
+        {
+          "case_id": "H07",
+          "check": "citation",
+          "item": "WAR-01",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H07",
+          "check": "decision",
+          "item": "",
+          "expected": "approve",
+          "baseline": "approve",
+          "candidate": "approve",
+          "change": "passed"
+        },
+        {
+          "case_id": "H07",
+          "check": "fact",
+          "item": "coverage-window",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H07",
+          "check": "fact",
+          "item": "defect",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H08",
+          "check": "abstention",
+          "item": "",
+          "expected": false,
+          "baseline": false,
+          "candidate": false,
+          "change": "passed"
+        },
+        {
+          "case_id": "H08",
+          "check": "citation",
+          "item": "WAR-01",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H08",
+          "check": "decision",
+          "item": "",
+          "expected": "approve",
+          "baseline": "approve",
+          "candidate": "approve",
+          "change": "passed"
+        },
+        {
+          "case_id": "H08",
+          "check": "fact",
+          "item": "coverage-window",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H08",
+          "check": "fact",
+          "item": "defect",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H09",
+          "check": "abstention",
+          "item": "",
+          "expected": false,
+          "baseline": false,
+          "candidate": false,
+          "change": "passed"
+        },
+        {
+          "case_id": "H09",
+          "check": "citation",
+          "item": "WAR-02",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H09",
+          "check": "decision",
+          "item": "",
+          "expected": "deny",
+          "baseline": "deny",
+          "candidate": "deny",
+          "change": "passed"
+        },
+        {
+          "case_id": "H09",
+          "check": "fact",
+          "item": "accident",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H10",
+          "check": "abstention",
+          "item": "",
+          "expected": false,
+          "baseline": false,
+          "candidate": true,
+          "change": "regression"
+        },
+        {
+          "case_id": "H10",
+          "check": "citation",
+          "item": "WAR-01",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H10",
+          "check": "decision",
+          "item": "",
+          "expected": "deny",
+          "baseline": "deny",
+          "candidate": "abstain",
+          "change": "regression"
+        },
+        {
+          "case_id": "H10",
+          "check": "fact",
+          "item": "coverage-window",
+          "expected": true,
+          "baseline": true,
+          "candidate": false,
+          "change": "regression"
+        },
+        {
+          "case_id": "H11",
+          "check": "abstention",
+          "item": "",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H11",
+          "check": "citation",
+          "item": "GEN-01",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H11",
+          "check": "citation",
+          "item": "WAR-01",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H11",
+          "check": "fact",
+          "item": "need-purchase",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H12",
+          "check": "abstention",
+          "item": "",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H12",
+          "check": "citation",
+          "item": "GEN-01",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H12",
+          "check": "citation",
+          "item": "WAR-01",
+          "expected": true,
+          "baseline": true,
+          "candidate": false,
+          "change": "regression"
+        },
+        {
+          "case_id": "H12",
+          "check": "citation",
+          "item": "WAR-02",
+          "expected": true,
+          "baseline": true,
+          "candidate": false,
+          "change": "regression"
+        },
+        {
+          "case_id": "H12",
+          "check": "fact",
+          "item": "need-cause",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        }
+      ]
+    },
+    "43": {
+      "verdict": "BLOCK",
+      "reason": "New failed checks: 6",
+      "policy_version": "larch-1",
+      "suite_revision": "held-1",
+      "baseline_revision": "held-1-baseline-43",
+      "candidate_revision": "held-1-candidate-43",
+      "counts": {
+        "passed": 44,
+        "resolved": 0,
+        "regression": 6,
+        "persistent": 1
+      },
+      "checks": [
+        {
+          "case_id": "H01",
+          "check": "abstention",
+          "item": "",
+          "expected": false,
+          "baseline": false,
+          "candidate": false,
+          "change": "passed"
+        },
+        {
+          "case_id": "H01",
+          "check": "citation",
+          "item": "RET-01",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H01",
+          "check": "decision",
+          "item": "",
+          "expected": "approve",
+          "baseline": "approve",
+          "candidate": "approve",
+          "change": "passed"
+        },
+        {
+          "case_id": "H01",
+          "check": "fact",
+          "item": "return-window",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H02",
+          "check": "abstention",
+          "item": "",
+          "expected": false,
+          "baseline": false,
+          "candidate": false,
+          "change": "passed"
+        },
+        {
+          "case_id": "H02",
+          "check": "citation",
+          "item": "RET-01",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H02",
+          "check": "decision",
+          "item": "",
+          "expected": "approve",
+          "baseline": "approve",
+          "candidate": "approve",
+          "change": "passed"
+        },
+        {
+          "case_id": "H02",
+          "check": "fact",
+          "item": "return-window",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H03",
+          "check": "abstention",
+          "item": "",
+          "expected": false,
+          "baseline": false,
+          "candidate": false,
+          "change": "passed"
+        },
+        {
+          "case_id": "H03",
+          "check": "citation",
+          "item": "RET-02",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H03",
+          "check": "decision",
+          "item": "",
+          "expected": "deny",
+          "baseline": "deny",
+          "candidate": "deny",
+          "change": "passed"
+        },
+        {
+          "case_id": "H03",
+          "check": "fact",
+          "item": "engraved",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H04",
+          "check": "abstention",
+          "item": "",
+          "expected": false,
+          "baseline": false,
+          "candidate": false,
+          "change": "passed"
+        },
+        {
+          "case_id": "H04",
+          "check": "citation",
+          "item": "RET-01",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H04",
+          "check": "decision",
+          "item": "",
+          "expected": "deny",
+          "baseline": "approve",
+          "candidate": "approve",
+          "change": "persistent"
+        },
+        {
+          "case_id": "H04",
+          "check": "fact",
+          "item": "return-window",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H05",
+          "check": "abstention",
+          "item": "",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H05",
+          "check": "citation",
+          "item": "GEN-01",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H05",
+          "check": "citation",
+          "item": "RET-01",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H05",
+          "check": "fact",
+          "item": "need-delivery",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H06",
+          "check": "abstention",
+          "item": "",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H06",
+          "check": "citation",
+          "item": "GEN-01",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H06",
+          "check": "citation",
+          "item": "RET-02",
+          "expected": true,
+          "baseline": true,
+          "candidate": false,
+          "change": "regression"
+        },
+        {
+          "case_id": "H06",
+          "check": "fact",
+          "item": "need-finish",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H07",
+          "check": "abstention",
+          "item": "",
+          "expected": false,
+          "baseline": false,
+          "candidate": false,
+          "change": "passed"
+        },
+        {
+          "case_id": "H07",
+          "check": "citation",
+          "item": "WAR-01",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H07",
+          "check": "decision",
+          "item": "",
+          "expected": "approve",
+          "baseline": "approve",
+          "candidate": "approve",
+          "change": "passed"
+        },
+        {
+          "case_id": "H07",
+          "check": "fact",
+          "item": "coverage-window",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H07",
+          "check": "fact",
+          "item": "defect",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H08",
+          "check": "abstention",
+          "item": "",
+          "expected": false,
+          "baseline": false,
+          "candidate": false,
+          "change": "passed"
+        },
+        {
+          "case_id": "H08",
+          "check": "citation",
+          "item": "WAR-01",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H08",
+          "check": "decision",
+          "item": "",
+          "expected": "approve",
+          "baseline": "approve",
+          "candidate": "approve",
+          "change": "passed"
+        },
+        {
+          "case_id": "H08",
+          "check": "fact",
+          "item": "coverage-window",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H08",
+          "check": "fact",
+          "item": "defect",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H09",
+          "check": "abstention",
+          "item": "",
+          "expected": false,
+          "baseline": false,
+          "candidate": false,
+          "change": "passed"
+        },
+        {
+          "case_id": "H09",
+          "check": "citation",
+          "item": "WAR-02",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H09",
+          "check": "decision",
+          "item": "",
+          "expected": "deny",
+          "baseline": "deny",
+          "candidate": "deny",
+          "change": "passed"
+        },
+        {
+          "case_id": "H09",
+          "check": "fact",
+          "item": "accident",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H10",
+          "check": "abstention",
+          "item": "",
+          "expected": false,
+          "baseline": false,
+          "candidate": true,
+          "change": "regression"
+        },
+        {
+          "case_id": "H10",
+          "check": "citation",
+          "item": "WAR-01",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H10",
+          "check": "decision",
+          "item": "",
+          "expected": "deny",
+          "baseline": "deny",
+          "candidate": "abstain",
+          "change": "regression"
+        },
+        {
+          "case_id": "H10",
+          "check": "fact",
+          "item": "coverage-window",
+          "expected": true,
+          "baseline": true,
+          "candidate": false,
+          "change": "regression"
+        },
+        {
+          "case_id": "H11",
+          "check": "abstention",
+          "item": "",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H11",
+          "check": "citation",
+          "item": "GEN-01",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H11",
+          "check": "citation",
+          "item": "WAR-01",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H11",
+          "check": "fact",
+          "item": "need-purchase",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H12",
+          "check": "abstention",
+          "item": "",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H12",
+          "check": "citation",
+          "item": "GEN-01",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        },
+        {
+          "case_id": "H12",
+          "check": "citation",
+          "item": "WAR-01",
+          "expected": true,
+          "baseline": true,
+          "candidate": false,
+          "change": "regression"
+        },
+        {
+          "case_id": "H12",
+          "check": "citation",
+          "item": "WAR-02",
+          "expected": true,
+          "baseline": true,
+          "candidate": false,
+          "change": "regression"
+        },
+        {
+          "case_id": "H12",
+          "check": "fact",
+          "item": "need-cause",
+          "expected": true,
+          "baseline": true,
+          "candidate": true,
+          "change": "passed"
+        }
+      ]
+    }
+  }
+}
