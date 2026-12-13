@@ -1,5 +1,34 @@
 # LLM Release Gate
 
+**BLOCK · Keep AND.** The new retrieval gate checks paired rankings
+against a pinned development suite. OR recovered four missing passages,
+but four unsupported questions gained matches. That violates the release rule.
+
+| Synthetic development | Recall@3 | MRR@10 | Unsupported with hits |
+| --- | ---: | ---: | ---: |
+| AND | 6/10 | 0.60 | 0/5 |
+| OR | 10/10 | 1.00 | 4/5 |
+
+“Which format does ledger export use?” OR puts `operations.md` lines 10–11
+first. “Export ledger rows as CSV.” That passage also matches a question
+about authorization without naming anyone. No answers were generated.
+
+```bash
+uv sync --locked  # once with Python 3.12
+.venv/bin/python -m gate.retrieval  # expected exit 1
+```
+
+```text
+Paired JSON + trusted labels → validate IDs and revisions → score ranks → verdict
+```
+
+[Validator and scoring](gate/retrieval.py) · [Tests](tests/test_retrieval.py) · [Protocol and regeneration](retrieval/README.md) · [Report](retrieval/report.json) · [Two-minute demo](docs/two-minutes.md)
+
+Use `bash verify.sh` for a green check when the expected BLOCK reproduces.
+A PASS applies only to the pinned cases. Regeneration checks the observations.
+
+## Separate returns-policy experiment
+
 Compare structured answers to synthetic returns and warranty questions. The gate scores each answer against a versioned policy, then reports regressions in decisions, required facts, citations and abstention.
 
 **Local experiment verdict — BLOCK.** On Qwen 3.5 9B, the candidate prompt introduced 11 failed checks across three questions over two seeds. See [results and limitations](docs/results.md).

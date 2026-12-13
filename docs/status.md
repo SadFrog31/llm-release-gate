@@ -1,9 +1,11 @@
-# Status
+# Day 3 handoff
 
-M0–M6 implemented. [Acceptance criteria](project.md) include clean-checkout reproduction and green CI. Run the [reproduction check](development.md) on any new revision.
+Keep the retrieval candidate blocked. Four gains cannot offset four new
+unsupported matches on this development suite. Assistant 4e36963 regenerated
+both exports. See docs/two-minutes.md.
 
-The hand-authored development replay deliberately blocks. The separate [local experiment](results.md) captured 48 valid responses after freeze f05f52e. Both seeds blocked with 11 new failed checks across three cases. Keep the candidate blocked. Preserve the frozen evidence and use fresh held-out cases for future evaluations.
-
-The offline audit verified 52 development checks and 102 held-out checks. Replay now rejects replaced evidence, changed manifest types and inconsistent repeat results. No experimental inputs or outputs changed.
-
-Standalone verification now compares canonical JSON, including nested types. All 45 offline tests passed. The original verifier bytes are preserved in gate/protocol_v1.txt. Sealed replay checks the maintained verifier separately. The stored verdict remains BLOCK.
+At a8325ac a fresh local clone passed uv sync --offline --locked and
+bash verify.sh with both Ruff checks, 64 tests, constructed 0/1/2 exits
+and the exact expected retrieval BLOCK. The original gate and gate.study
+reports matched byte for byte. No hosted CI or model runs. Next publish
+the review branch if authorized and verify hosted CI before merging.
