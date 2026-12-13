@@ -1,7 +1,7 @@
 # Two-minute review
 
-Run `uv sync --locked` once in each project with Python 3.12. Start in
-their common parent. The gate can also run alone using bundled JSON.
+Run `uv sync --locked` once in each project with Python 3.12. Use a full assistant clone and start in
+their common parent. This demo extracts the pinned exporter into a temporary directory so the implementation digest matches the reviewed evidence. The gate can also run alone using bundled JSON.
 
 **0–30 seconds.** Open the first hit for the keywords ledger, export and
 format. Check the actual lines. The CSV passage supports the format.
@@ -19,11 +19,16 @@ complete JSON so an unexpected exit or report fails the demo.
 ```bash
 set -eu
 tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
 cd local-knowledge-assistant
+git archive 4e369633b2e60c87494c4b6f08de025df926d708 src | tar -x -C "$tmp"
+(
+export PYTHONPATH="$tmp/src"
 .venv/bin/lka --db "$tmp/index" index eval/lexical/corpus
 .venv/bin/lka --db "$tmp/index" search --operator OR "ledger export format" |
   .venv/bin/python -c 'import json,sys; h=json.load(sys.stdin)["hits"][0]; print(h["path"], h["start"], h["end"], h["body"])'
 .venv/bin/python -m local_knowledge_assistant.lexical "$tmp/pair"
+)
 cd ../llm-release-gate
 status=0
 .venv/bin/python -m gate.retrieval "$tmp/pair" > "$tmp/report" || status=$?
