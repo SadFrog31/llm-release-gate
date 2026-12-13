@@ -1,0 +1,21 @@
+{
+  "policy": {
+    "version": "desk-1",
+    "clauses": {"H1": "Visitors can enter before noon."},
+    "facts": {"hours": "Entry is allowed before noon."}
+  },
+  "suite": {
+    "revision": "visit-v1",
+    "cases": [
+      {"case_id": "morning", "policy_version": "desk-1", "question": "Can I enter at 10 AM?", "decision": "approve", "facts": ["hours"], "citations": ["H1"]}
+    ]
+  },
+  "baseline": {
+    "role": "baseline", "revision": "a", "policy_version": "desk-1", "source": "captured",
+    "responses": [{"case_id": "morning", "decision": "approve", "facts": ["hours"], "citations": ["H1"]}]
+  },
+  "candidate": {
+    "role": "candidate", "revision": "b", "policy_version": "desk-1", "source": "captured",
+    "responses": [{"case_id": "morning", "decision": "approve", "facts": ["hours"], "citations": []}]
+  }
+}
