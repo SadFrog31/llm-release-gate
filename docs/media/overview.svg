@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-labelledby="name detail">
+<title id="name">AND versus OR</title>
+<desc id="detail">OR gained four relevant hits but also matched four unsupported questions. The gate blocked the change.</desc>
+<defs>
+  <linearGradient id="navy" x2="1" y2=".6">
+    <stop stop-color="#132f52"/><stop offset="1" stop-color="#071829"/>
+  </linearGradient>
+  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+    <circle cx="10" cy="10" r="1.2" fill="#6294bd" opacity=".22"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="720" height="320" rx="20" fill="url(#navy)" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="720" height="320" rx="20" fill="url(#grid)" stroke="none" stroke-width="2"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="36" y="52" font-size="33" fill="#f4f8ff" text-anchor="start" font-weight="700">Top-three hits</text>
+<text x="456" y="52" font-size="33" fill="#f4f8ff" text-anchor="start" font-weight="700">Unsupported</text>
+<path d="M35 74H685" fill="none" stroke="#5898cb" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="36" y="123" font-size="32" fill="#8fcaff" text-anchor="start" font-weight="700">AND</text>
+<text x="400" y="123" font-size="32" fill="#f4f8ff" text-anchor="end" font-weight="700">6/10</text>
+<text x="672" y="123" font-size="32" fill="#f4f8ff" text-anchor="end" font-weight="700">0/5</text>
+<rect x="126" y="99" width="13" height="26" rx="4" fill="#8fcaff" stroke="none" stroke-width="2"/>
+<rect x="144" y="99" width="13" height="26" rx="4" fill="#8fcaff" stroke="none" stroke-width="2"/>
+<rect x="162" y="99" width="13" height="26" rx="4" fill="#8fcaff" stroke="none" stroke-width="2"/>
+<rect x="180" y="99" width="13" height="26" rx="4" fill="#8fcaff" stroke="none" stroke-width="2"/>
+<rect x="198" y="99" width="13" height="26" rx="4" fill="#8fcaff" stroke="none" stroke-width="2"/>
+<rect x="216" y="99" width="13" height="26" rx="4" fill="#8fcaff" stroke="none" stroke-width="2"/>
+<rect x="234" y="99" width="13" height="26" rx="4" fill="#365571" stroke="none" stroke-width="2"/>
+<rect x="252" y="99" width="13" height="26" rx="4" fill="#365571" stroke="none" stroke-width="2"/>
+<rect x="270" y="99" width="13" height="26" rx="4" fill="#365571" stroke="none" stroke-width="2"/>
+<rect x="288" y="99" width="13" height="26" rx="4" fill="#365571" stroke="none" stroke-width="2"/>
+<circle cx="473" cy="112" r="9" fill="#365571"/>
+<circle cx="497" cy="112" r="9" fill="#365571"/>
+<circle cx="521" cy="112" r="9" fill="#365571"/>
+<circle cx="545" cy="112" r="9" fill="#365571"/>
+<circle cx="569" cy="112" r="9" fill="#365571"/>
+<text x="36" y="186" font-size="32" fill="#76f0d7" text-anchor="start" font-weight="700">OR</text>
+<text x="400" y="186" font-size="32" fill="#f4f8ff" text-anchor="end" font-weight="700">10/10</text>
+<text x="672" y="186" font-size="32" fill="#f4f8ff" text-anchor="end" font-weight="700">4/5</text>
+<rect x="126" y="162" width="13" height="26" rx="4" fill="#76f0d7" stroke="none" stroke-width="2"/>
+<rect x="144" y="162" width="13" height="26" rx="4" fill="#76f0d7" stroke="none" stroke-width="2"/>
+<rect x="162" y="162" width="13" height="26" rx="4" fill="#76f0d7" stroke="none" stroke-width="2"/>
+<rect x="180" y="162" width="13" height="26" rx="4" fill="#76f0d7" stroke="none" stroke-width="2"/>
+<rect x="198" y="162" width="13" height="26" rx="4" fill="#76f0d7" stroke="none" stroke-width="2"/>
+<rect x="216" y="162" width="13" height="26" rx="4" fill="#76f0d7" stroke="none" stroke-width="2"/>
+<rect x="234" y="162" width="13" height="26" rx="4" fill="#76f0d7" stroke="none" stroke-width="2"/>
+<rect x="252" y="162" width="13" height="26" rx="4" fill="#76f0d7" stroke="none" stroke-width="2"/>
+<rect x="270" y="162" width="13" height="26" rx="4" fill="#76f0d7" stroke="none" stroke-width="2"/>
+<rect x="288" y="162" width="13" height="26" rx="4" fill="#76f0d7" stroke="none" stroke-width="2"/>
+<circle cx="473" cy="175" r="9" fill="#ffcc85"/>
+<circle cx="497" cy="175" r="9" fill="#ffcc85"/>
+<circle cx="521" cy="175" r="9" fill="#ffcc85"/>
+<circle cx="545" cy="175" r="9" fill="#ffcc85"/>
+<circle cx="569" cy="175" r="9" fill="#365571"/>
+<rect x="29" y="224" width="662" height="69" rx="12" fill="#332c2e" stroke="#946446" stroke-width="2"/>
+<text x="53" y="270" font-size="34" fill="#ffcc85" text-anchor="start" font-weight="700">BLOCK</text>
+<text x="208" y="269" font-size="32" fill="#f4f8ff" text-anchor="start" font-weight="700">4 new unsupported matches</text>
+</g>
+</svg>
