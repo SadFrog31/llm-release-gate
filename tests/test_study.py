@@ -131,3 +131,8 @@ def test_missing_capture_does_not_reopen_study(tmp_path, monkeypatch):
         study, "generate", lambda *args: pytest.fail("unexpected inference")
     )
     assert "sealed" in study.run(True).reason
+
+
+def test_changed_verifier(monkeypatch):
+    monkeypatch.setattr(study, "VERIFIER_SHA256", "0" * 64)
+    assert "verifier changed" in study.run().reason

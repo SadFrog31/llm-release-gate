@@ -1,6 +1,7 @@
 """Integrity checks for the pre-registered local comparison."""
 
 import hashlib
+import json
 from pathlib import Path
 
 from .contracts import Policy, Suite
@@ -24,6 +25,13 @@ FILES = [
 ]
 
 
+def frozen_bytes(name):
+    # The original manifest includes the verifier itself. Preserve that input.
+    if name == "gate/protocol.py":
+        return Path("gate/protocol_v1.txt").read_bytes()
+    return Path(name).read_bytes()
+
+
 def manifest():
     return {
         "seeds": SEEDS,
@@ -34,13 +42,15 @@ def manifest():
         "digest": DIGEST,
         "options": OPTIONS,
         "sha256": {
-            name: hashlib.sha256(Path(name).read_bytes()).hexdigest() for name in FILES
+            name: hashlib.sha256(frozen_bytes(name)).hexdigest() for name in FILES
         },
     }
 
 
 def verify():
-    if read(Path("study/freeze.json")) != manifest():
+    # Canonical JSON distinguishes false, 0 and 0.0 at every nesting level.
+    actual = read(Path("study/freeze.json"))
+    if json.dumps(actual, sort_keys=True) != json.dumps(manifest(), sort_keys=True):
         raise ValueError("Frozen experiment changed")
     policy = Policy.model_validate(read(Path("data/policy.json")))
     suite = Suite.model_validate(read(Path("study/heldout.json")))

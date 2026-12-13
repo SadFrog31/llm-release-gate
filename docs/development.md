@@ -17,3 +17,7 @@ The original one-time command was `.venv/bin/python -m gate.study --capture --wi
 ## Clean reproduction
 
 After provisioning, run `unshare -Urn .venv/bin/python scripts/reproduce.py` on Linux with user namespaces enabled. The script clones committed HEAD into a temporary directory under .venv, creates an independent environment from the local uv cache, runs verification, and checks both CLI exit codes and exact JSON bytes against committed reports. It checks Git cleanliness before removing its temporary clone. Without user namespaces, omit `unshare -Urn` to run with uv offline only.
+
+## Verifier provenance
+
+Run `.venv/bin/python -m gate.protocol` to check the typed manifest. The freeze includes its own original verifier. That entry uses the byte-for-byte copy at gate/protocol_v1.txt from f05f52e. Every other entry uses its original path. Study replay additionally checks the SHA-256 of the current gate/protocol.py in gate/study.py. Review changes to this pin alongside the verifier. These checks assume trusted review code.

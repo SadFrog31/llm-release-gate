@@ -23,11 +23,18 @@ REPORT = Path("study/report.json")
 FREEZE_SHA256 = "b119fd3514985b57e8f1c7031eeb5da30662a1de52b4859610bade15f324551f"
 CAPTURE_SHA256 = "618b0eba9098f6e4bc741d02fb9c1fd1f84f37bb5e8161239c42dce3ccec5b75"
 REPORT_SHA256 = "530ed767dbbfd7a406cca9058ab54234a7a9c90b373b4124e187edd328048795"
+# The maintained verifier is versioned separately from its frozen v1 input.
+VERIFIER_SHA256 = "a5dc7b482f4f665b4f402cffc8fc744bf3cbe0e3c42763f9019429dc495e7f24"
 
 
 def verify():
     if hashlib.sha256(FREEZE.read_bytes()).hexdigest() != FREEZE_SHA256:
         raise ValueError("Frozen manifest differs from f05f52e")
+    if (
+        hashlib.sha256(Path("gate/protocol.py").read_bytes()).hexdigest()
+        != VERIFIER_SHA256
+    ):
+        raise ValueError("Study verifier changed")
     return verify_inputs()
 
 
