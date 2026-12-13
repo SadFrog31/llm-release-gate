@@ -27,6 +27,18 @@ Paired JSON + trusted labels → validate IDs and revisions → score ranks → 
 Use `bash verify.sh` for a green check when the expected BLOCK reproduces.
 A PASS applies only to the pinned cases. Regeneration checks the observations.
 
+## Compare your own outputs
+
+Use [custom capture mode](docs/captured.md) for paired structured answers
+or retrieval rankings. These offline examples use synthetic fixtures.
+
+```bash
+.venv/bin/python -m gate.captured answers examples/answers.json       # BLOCK
+.venv/bin/python -m gate.captured retrieval examples/rankings.json   # PASS
+```
+
+The original commands retain their pinned evidence and integrity checks.
+
 ## Separate returns-policy experiment
 
 Compare structured answers to synthetic returns and warranty questions. The gate scores each answer against a versioned policy, then reports regressions in decisions, required facts, citations and abstention.

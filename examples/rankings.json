@@ -1,0 +1,10 @@
+{
+  "revision": "desk-v1",
+  "catalog": ["hours", "directions"],
+  "suite": {
+    "open": ["When is the desk open?", "hours"],
+    "fees": ["Can I pay by card?", null]
+  },
+  "baseline": {"revision": "a", "rankings": {"open": [], "fees": []}},
+  "candidate": {"revision": "b", "rankings": {"open": ["hours"], "fees": []}}
+}
