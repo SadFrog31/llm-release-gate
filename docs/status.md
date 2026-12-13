@@ -1,9 +1,9 @@
-# Status
+# Day 2
 
-M0–M6 implemented. [Acceptance criteria](project.md) include clean-checkout reproduction and green CI. Run the [reproduction check](development.md) on any new revision.
-
-The hand-authored development replay deliberately blocks. The separate [local experiment](results.md) captured 48 valid responses after freeze f05f52e. Both seeds blocked with 11 new failed checks across three cases. Keep the candidate blocked. Preserve the frozen evidence and use fresh held-out cases for future evaluations.
-
-The offline audit verified 52 development checks and 102 held-out checks. Replay now rejects replaced evidence, changed manifest types and inconsistent repeat results. No experimental inputs or outputs changed.
-
-Standalone verification now compares canonical JSON, including nested types. All 45 offline tests passed. The original verifier bytes are preserved in gate/protocol_v1.txt. Sealed replay checks the maintained verifier separately. The stored verdict remains BLOCK.
+Separate python -m gate.retrieval replay pins assistant 4e36963 and protocol
+91c7166. Regenerated both exports offline in a fresh clone and matched the
+bundled BLOCK report byte for byte. Four gains, four new unsupported matches.
+bash verify.sh passed lint, format and 64 tests locally, including constructed
+0/1/2 exits. Sealed gate.study returned 1 and matched study/report.json exactly.
+No hosted run or inference. Next verify CI commands and reviewer walkthrough
+in clean clones.
