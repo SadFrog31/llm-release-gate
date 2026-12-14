@@ -8,8 +8,8 @@ from gate import ollama, study
 
 @pytest.fixture
 def capture(tmp_path, monkeypatch):
-    monkeypatch.setattr(study, "RAW", tmp_path / "raw")
-    monkeypatch.setattr(study, "CHECKSUM", tmp_path / "checksum")
+    monkeypatch.setattr(study, "RAW", tmp_path / "replica/samples.jsonl")
+    monkeypatch.setattr(study, "CHECKSUM", tmp_path / "replica/samples.sha256")
 
     def fake(policy, case_id, question, role, seed, windows):
         return ollama.Sample(
@@ -25,9 +25,9 @@ def capture(tmp_path, monkeypatch):
         )
 
     monkeypatch.setattr(study, "generate", fake)
-    with monkeypatch.context() as m:
-        m.setattr(study, "CAPTURE_SHA256", None)
-        study.capture(False)
+    study.capture(False, tmp_path / "replica")
+    with pytest.raises(FileExistsError):
+        study.capture(False, tmp_path / "replica")
     return study.RAW.read_text().splitlines()
 
 
@@ -64,8 +64,8 @@ def test_corrupt(capture, change):
 
 
 def test_transport_failure_preserves_schedule(tmp_path, monkeypatch):
-    monkeypatch.setattr(study, "RAW", tmp_path / "raw")
-    monkeypatch.setattr(study, "CHECKSUM", tmp_path / "checksum")
+    monkeypatch.setattr(study, "RAW", tmp_path / "replica/samples.jsonl")
+    monkeypatch.setattr(study, "CHECKSUM", tmp_path / "replica/samples.sha256")
     attempts = []
 
     def unavailable(policy, case_id, question, role, seed, windows):
@@ -73,9 +73,9 @@ def test_transport_failure_preserves_schedule(tmp_path, monkeypatch):
         raise TimeoutError
 
     monkeypatch.setattr(study, "generate", unavailable)
-    with monkeypatch.context() as m:
-        m.setattr(study, "CAPTURE_SHA256", None)
-        study.capture(False)
+    study.capture(False, tmp_path / "replica")
+    with pytest.raises(FileExistsError):
+        study.capture(False, tmp_path / "replica")
     result = study._score_capture(*study.verify(), study.RAW.read_bytes())
     assert result.verdict == "ERROR"
     assert len(attempts) == len(set(attempts)) == 48

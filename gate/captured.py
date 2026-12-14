@@ -12,6 +12,7 @@ from .contracts import ID, Contract, Fixture, Replay, Text
 from .evaluation import score
 from .io import unique_object
 from .release import EXIT_CODES, compare
+from .retrieval import decision
 from .retrieval import score as rank_score
 
 
@@ -49,7 +50,7 @@ def answers(payload):
     ).model_dump()
 
 
-def retrieval(payload):
+def retrieval(payload, policy="regression"):
     pair = RankingPair.model_validate(payload)
     catalog = set(pair.catalog)
     if len(catalog) != len(pair.catalog):
@@ -76,18 +77,9 @@ def retrieval(payload):
 
     base, before, old = evaluate(pair.baseline)
     candidate, after, new = evaluate(pair.candidate)
-    added = sorted(set(candidate["matched"]) - set(base["matched"]))
-    failures = []
-    if len(after) <= len(before):
-        failures.append("Recall@3 must improve")
-    if new < old:
-        failures.append("MRR@10 declined")
-    if added:
-        failures.append("New unsupported hits on " + ", ".join(added))
     return dict(
-        verdict="BLOCK" if failures else "PASS",
-        reason=". ".join(failures)
-        or "Higher Recall@3, stable or higher MRR and no new unsupported hits",
+        **decision(base, before, old, candidate, after, new, policy),
+        policy=policy,
         suite_revision=pair.revision,
         baseline_revision=pair.baseline.revision,
         candidate_revision=pair.candidate.revision,
@@ -102,11 +94,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("kind", choices=("answers", "retrieval"))
     parser.add_argument("capture", type=Path)
+    parser.add_argument("--policy", choices=("regression", "promotion"))
     args = parser.parse_args()
+    if args.kind == "answers" and args.policy:
+        parser.error("--policy requires retrieval")
     try:
         raw = args.capture.read_bytes()
         payload = json.loads(raw, object_pairs_hook=unique_object)
-        report = (answers if args.kind == "answers" else retrieval)(payload)
+        report = (
+            answers(payload)
+            if args.kind == "answers"
+            else retrieval(payload, args.policy or "regression")
+        )
         report["input_sha256"] = hashlib.sha256(raw).hexdigest()
     except ValidationError as exc:
         error = exc.errors(include_input=False)[0]

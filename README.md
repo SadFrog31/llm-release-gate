@@ -28,6 +28,6 @@ A pass applies only to the supplied cases. Several checks can fail because of on
 
 ## Design decisions
 
-- **Compare each case.** Retrieval requires higher Recall@3, no drop in MRR@10 and no new matches on unsupported questions. [Replay the decision](docs/two-minutes.md).
+- **Compare each case.** Custom retrieval checks allow unchanged rankings and block lost top-three hits, lower mean reciprocal rank or new unsupported matches. The pinned promotion rule requires higher top-three recall. [Replay the decision](docs/two-minutes.md).
 - **Expose regressions.** The [answer checks](docs/evaluation.md) compare decisions, abstention, facts and citations. One new failure blocks release even when other checks improve.
 - **Separate evidence.** Custom captures use their own commands. The [frozen study](docs/protocol.md) keeps its original inputs. Exit codes distinguish pass (`0`), block (`1`) and invalid evidence (`2`).

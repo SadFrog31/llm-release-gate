@@ -1,4 +1,4 @@
-"""One-time capture and offline replay of the held-1 experiment."""
+"""Independent replication and sealed replay of the held-1 experiment."""
 
 import argparse
 import hashlib
@@ -45,11 +45,11 @@ def schedule(suite):
                 yield seed, case, role
 
 
-def capture(windows: bool):
+def capture(windows: bool, directory: Path):
     policy, suite = verify()
-    if CAPTURE_SHA256 or CHECKSUM.exists():
-        raise ValueError("Capture already sealed")
-    with RAW.open("x", encoding="utf-8") as out:
+    directory.mkdir(mode=0o700)
+    raw = directory / "samples.jsonl"
+    with raw.open("x", encoding="utf-8") as out:
         for seed, case, role in schedule(suite):
             try:
                 sample = generate(
@@ -66,8 +66,10 @@ def capture(windows: bool):
                     }
                 )
             print(line, file=out, flush=True)
-    with CHECKSUM.open("x") as f:
-        print(hashlib.sha256(RAW.read_bytes()).hexdigest(), file=f)
+    data = raw.read_bytes()
+    with (directory / "samples.sha256").open("x") as f:
+        print(hashlib.sha256(data).hexdigest(), file=f)
+    return _score_capture(policy, suite, data)
 
 
 def evaluate() -> Series | Error:
@@ -128,10 +130,14 @@ def _score_capture(policy, suite, raw: bytes) -> Series | Error:
     return aggregate(SEEDS, runs)
 
 
-def run(capture_live=False, windows=False):
+def run(capture_live=False, windows=False, replicate=None):
     try:
         if capture_live:
-            capture(windows)
+            raise ValueError(
+                "Capture already sealed. Use --replicate DIR for an independent run."
+            )
+        if replicate is not None:
+            return capture(windows, replicate)
         return evaluate()
     except ValidationError as exc:
         return Error(reason=f"Invalid study input at {exc.errors()[0]['loc']}")
@@ -148,10 +154,15 @@ if __name__ == "__main__":
         action="store_true",
         help="Held-1 is sealed. Repeat capture returns ERROR.",
     )
+    parser.add_argument(
+        "--replicate",
+        type=Path,
+        help="Run local inference into a new directory without changing held-1",
+    )
     parser.add_argument("--windows", action="store_true")
     parser.add_argument("--summary", action="store_true")
     args = parser.parse_args()
-    result = run(args.capture, args.windows)
+    result = run(args.capture, args.windows, args.replicate)
     print(
         result.summary()
         if args.summary and isinstance(result, Series)

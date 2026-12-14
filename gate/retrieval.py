@@ -88,6 +88,30 @@ def score(rows, suite):
     return summary, top, mrr
 
 
+def decision(baseline, before, old, candidate, after, new, policy):
+    if policy not in ("regression", "promotion"):
+        raise ValueError("Unknown retrieval policy")
+    added = sorted(set(candidate["matched"]) - set(baseline["matched"]))
+    failures = []
+    if policy == "promotion" and len(after) <= len(before):
+        failures.append("Recall@3 must improve")
+    if policy == "regression" and before - after:
+        failures.append("Lost top-three hits on " + ", ".join(sorted(before - after)))
+    if new < old:
+        failures.append("MRR@10 declined")
+    if added:
+        failures.append("New unsupported hits on " + ", ".join(added))
+    return dict(
+        verdict="BLOCK" if failures else "PASS",
+        reason=". ".join(failures)
+        or (
+            "Higher Recall@3, stable or higher MRR and no new unsupported hits"
+            if policy == "promotion"
+            else "No lost top-three hits, MRR decline or new unsupported hits"
+        ),
+    )
+
+
 def compare(directory):
     suite = trusted("suite", "input")
     catalog = trusted("catalog", "corpus")
@@ -98,18 +122,8 @@ def compare(directory):
 
     baseline, before, old = evaluate("AND")
     candidate, after, new = evaluate("OR")
-    added = sorted(set(candidate["matched"]) - set(baseline["matched"]))
-    failures = []
-    if len(after) <= len(before):
-        failures.append("Recall@3 must improve")
-    if new < old:
-        failures.append("MRR@10 declined")
-    if added:
-        failures.append("New unsupported hits on " + ", ".join(added))
     return dict(
-        verdict="BLOCK" if failures else "PASS",
-        reason=". ".join(failures)
-        or "Higher Recall@3, stable or higher MRR and no new unsupported hits",
+        **decision(baseline, before, old, candidate, after, new, "promotion"),
         gains=sorted(after - before),
         losses=sorted(before - after),
         AND=baseline,
