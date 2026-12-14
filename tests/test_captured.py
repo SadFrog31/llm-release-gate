@@ -52,7 +52,13 @@ def test_rules():
     assert "unsupported" in retrieval(data)["reason"]
     candidate["fees"] = []
     candidate["open"] = []
-    assert "improve" in retrieval(data)["reason"]
+    assert retrieval(data)["verdict"] == "PASS"
+    assert "improve" in retrieval(data, "promotion")["reason"]
+    data["baseline"]["rankings"]["open"] = ["hours"]
+    assert retrieval(data)["verdict"] == "BLOCK"
+    candidate["open"] = ["hours"]
+    assert retrieval(data)["verdict"] == "PASS"
+    assert retrieval(data, "promotion")["verdict"] == "BLOCK"
     del candidate["fees"]
     with pytest.raises(ValueError):
         retrieval(data)

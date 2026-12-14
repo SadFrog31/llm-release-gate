@@ -37,7 +37,11 @@ For each role, include every case with zero to ten distinct passage IDs
 in best-first order. Use an empty list for a search that returned nothing.
 Do not convert failed or missing calls into empty results.
 
-Recall@3 must improve, MRR@10 must not fall and no unsupported case may
+The default regression policy passes unchanged rankings, including a
+perfect baseline. It blocks the loss of any previously successful top-three
+case. Add `--policy promotion` to apply the original aggregate rule instead.
+That requires a strict increase in Recall@3 and can trade a lost case for
+more gains. In both modes MRR@10 must not fall and no unsupported case may
 gain its first match. A suite with no unsupported cases cannot measure
 that risk. Inspect the counts before interpreting the verdict.
 
@@ -54,3 +58,13 @@ trap 'rm -f "$file"' EXIT
 The expected result is BLOCK for q13 through q16. Neither custom command
 loads or updates the pinned experiments. Keep captures local and omit
 personal data, credentials and confidential text.
+
+## Replicate the model study separately
+
+`python -m gate.study` always verifies the sealed evidence offline.
+With the trusted local model configured, use
+`python -m gate.study --replicate /tmp/held-replica` to collect a separate
+48-call run. The directory must be new. Add `--windows` only for the WSL
+transport. A replica has its own samples and checksum. It cannot replace
+the historical report. These cases are already known, so a replication
+provides no fresh validation for tuning.
