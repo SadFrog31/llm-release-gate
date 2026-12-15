@@ -27,6 +27,19 @@ This mode compares a single paired run using the [existing checks](evaluation.md
 It does not grade arbitrary prose. A new failed check blocks release.
 An unchanged failure can remain on a pass.
 
+Custom captures add two checks that the sealed study does not use:
+
+- `unknown_fact` fails a response fact ID that the policy does not define,
+  just as an invented citation fails. This check is always on.
+- With `--strict`, `extra_fact` and `extra_citation` also fail known fact
+  and clause IDs that the case does not require. Without it, a response that
+  cites every clause passes every citation check. The report records
+  `"strict": true` or `false`.
+
+```bash
+.venv/bin/python -m gate.captured answers examples/answers.json --strict
+```
+
 ## Retrieval
 
 Copy [rankings.json](../examples/rankings.json). Supply a unique passage
@@ -41,7 +54,9 @@ The default regression policy passes unchanged rankings, including a
 perfect baseline. It blocks the loss of any previously successful top-three
 case. Add `--policy promotion` to apply the original aggregate rule instead.
 That requires a strict increase in Recall@3 and can trade a lost case for
-more gains. In both modes MRR@10 must not fall and no unsupported case may
+more gains. This differs from the answer checks, where improvements never
+cancel a regression, so use the default policy for release decisions and
+check `losses` in the report when promotion passes. In both modes MRR@10 must not fall and no unsupported case may
 gain its first match. A suite with no unsupported cases cannot measure
 that risk. Inspect the counts before interpreting the verdict.
 
@@ -58,6 +73,20 @@ trap 'rm -f "$file"' EXIT
 The expected result is BLOCK for q13 through q16. Neither custom command
 loads or updates the pinned experiments. Keep captures local and omit
 personal data, credentials and confidential text.
+
+## Separate noise from stable regressions
+
+```bash
+.venv/bin/python -m gate.noise
+```
+
+This replays the sealed study offline and splits its regressions into
+those that held on every seed and those on some seeds only. It also lists
+checks whose outcome flipped between seeds within one role. On held-1, five
+checks regressed on both seeds. H06 RET-02 regressed on seed 43 only because
+the baseline itself omitted that citation on seed 17. Two seeds describe
+the sample; they cannot estimate a flip rate. The verdict stays BLOCK: any
+seed with a new failure blocks.
 
 ## Replicate the model study separately
 
