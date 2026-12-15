@@ -24,7 +24,7 @@ A [separate Qwen prompt comparison](docs/results.md) found **11 newly failing ch
 
 ## Limits
 
-A pass applies only to the supplied cases. Several checks can fail because of one model error. A valid capture can still omit relevant evidence, so keep the original outputs and [regenerate rankings](retrieval/README.md) when auditing a result.
+A pass applies only to the supplied cases, and errors shared by both runs do not block. Several checks can fail because of one model error. Use `--strict` to also fail extra facts and citations, and [`gate.noise`](docs/captured.md#separate-noise-from-stable-regressions) to separate seed-dependent regressions. A valid capture can still omit relevant evidence, so keep the original outputs and [regenerate rankings](retrieval/README.md) when auditing a result.
 
 ## Design decisions
 

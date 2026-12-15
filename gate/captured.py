@@ -4,10 +4,11 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import Field, ValidationError
 
+from .checks import flags, merge
 from .contracts import ID, Contract, Fixture, Replay, Text
 from .evaluation import score
 from .io import unique_object
@@ -38,9 +39,9 @@ class RankingPair(Contract):
     candidate: Ranking
 
 
-def answers(payload):
+def answers(payload, strict=False) -> dict[str, Any]:
     pair = AnswerPair.model_validate(payload)
-    return compare(
+    report = compare(
         score(pair.policy, pair.suite.cases, pair.baseline.responses),
         score(pair.policy, pair.suite.cases, pair.candidate.responses),
         policy_version=pair.policy.version,
@@ -48,6 +49,14 @@ def answers(payload):
         baseline_revision=pair.baseline.revision,
         candidate_revision=pair.candidate.revision,
     ).model_dump()
+    # Invented fact IDs always fail, like invented citations. --strict also
+    # fails known facts and clauses that the case does not require.
+    report = merge(
+        report,
+        flags(pair.policy, pair.suite.cases, pair.baseline.responses, strict),
+        flags(pair.policy, pair.suite.cases, pair.candidate.responses, strict),
+    )
+    return report | {"strict": strict}
 
 
 def retrieval(payload, policy="regression"):
@@ -95,14 +104,21 @@ def main():
     parser.add_argument("kind", choices=("answers", "retrieval"))
     parser.add_argument("capture", type=Path)
     parser.add_argument("--policy", choices=("regression", "promotion"))
+    parser.add_argument(
+        "--strict",
+        action="store_true",
+        help="answers: also fail known facts and citations the case does not require",
+    )
     args = parser.parse_args()
     if args.kind == "answers" and args.policy:
         parser.error("--policy requires retrieval")
+    if args.kind == "retrieval" and args.strict:
+        parser.error("--strict requires answers")
     try:
         raw = args.capture.read_bytes()
         payload = json.loads(raw, object_pairs_hook=unique_object)
         report = (
-            answers(payload)
+            answers(payload, args.strict)
             if args.kind == "answers"
             else retrieval(payload, args.policy or "regression")
         )

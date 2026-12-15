@@ -18,7 +18,9 @@ Compare exact IDs as unordered sets. Score both roles independently.
 | Citations | Each required clause ID is present. Also flag each cited ID absent from the policy. |
 | Abstention | The response abstains exactly when the case requires it. |
 
-An abstention can still require facts or citations about missing evidence. These checks do not verify prose, extra facts, or the relevance of additional known citations.
+An abstention can still require facts or citations about missing evidence. These checks do not verify prose, extra facts, or the relevance of additional known citations. Custom captures can add those checks with [`--strict`](captured.md#structured-answers). The sealed study does not use them.
+
+The gate is relative. A check that both baseline and candidate fail stays `persistent` and does not block. In held-1 both prompts approved H04 against the 21-day limit on every run. Read persistent failures as a separate quality signal.
 
 ## Release policy
 
