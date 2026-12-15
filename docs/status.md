@@ -12,4 +12,5 @@ its baseline flipped. The new checks live in `gate/checks.py` and
 
 Local verification passed the full suite and reproduced the original
 retrieval BLOCK byte for byte. Capture tests use a simulated provider.
-A live replication and hosted CI remain unverified.
+[Hosted CI](https://github.com/SadFrog31/llm-release-gate/actions/runs/49501558201)
+passed on 46a451e. A live replication remains unverified.
