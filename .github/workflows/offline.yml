@@ -6,10 +6,10 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
       - name: Provision locked tools
@@ -19,3 +19,12 @@ jobs:
       - name: Verify without network
         run: |
           sudo unshare --net -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" bash verify.sh
+      - name: Publish held-1 uncertainty to the job summary
+        continue-on-error: true
+        run: |
+          {
+            echo '### Held-1 paired uncertainty (offline replay)'
+            echo '```json'
+            .venv/bin/python -m gate.uncertainty
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

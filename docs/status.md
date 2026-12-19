@@ -14,3 +14,5 @@ Local verification passed the full suite and reproduced the original
 retrieval BLOCK byte for byte. Capture tests use a simulated provider.
 [Hosted CI](https://github.com/SadFrog31/llm-release-gate/actions/runs/49501558201)
 passed on 46a451e. A live replication remains unverified.
+
+`gate/uncertainty.py` adds a paired bootstrap interval beside the verdict. It is offline and leaves verdicts unchanged. Actions are SHA-pinned with Dependabot (actions only: `uv.lock` is frozen), and the job summary shows the result.

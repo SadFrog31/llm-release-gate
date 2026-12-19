@@ -1,0 +1,11 @@
+# Only workflow actions. uv.lock is pinned by study/freeze.json, so a lockfile
+# bump would turn the sealed held-1 replay into ERROR; change it by hand with
+# a new preregistration.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7

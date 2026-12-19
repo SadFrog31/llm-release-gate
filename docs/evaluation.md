@@ -39,3 +39,7 @@ For example, if both responses approve a return but only the baseline cites requ
 ## Repeats
 
 Compare baseline and candidate at each scheduled seed independently. Require one complete comparison per distinct seed with a common policy and suite. Any ERROR takes precedence. Any blocked repeat blocks the series. The summary lists changed and persistent failures per seed. The JSON retains all passing checks as well.
+
+## Paired uncertainty
+
+`python -m gate.uncertainty` (held-1 replay) or `--dev` (development comparison) adds a report beside the verdict. It never changes a verdict or exit code. Each case counts as one paired unit: worse if any check regressed, better if a check was resolved and none regressed, otherwise unchanged. Seeds average per case. The net change is the mean case score with a 95% percentile bootstrap interval over cases (fixed seed, 10,000 resamples, standard library). Fewer than 30 cases is reported as too few to rely on the interval. A PASS means no detected regression, not equivalence. This command exits 0 whenever the report is produced, even for a BLOCK; the gate commands keep their exit codes.
